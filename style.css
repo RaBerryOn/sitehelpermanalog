@@ -1,0 +1,220 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+h1 {
+    color: white;
+    font-size: 3rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    line-height: 1.4;
+}
+
+header p {
+    color: white;
+    font-size: 1rem;
+    margin-top: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    line-height: 1.4;
+}
+
+.accordion {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.accordion-item:last-child {
+    border-bottom: none;
+}
+
+.accordion-header {
+    padding: 20px 25px;
+    background: #f8f9fa;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.accordion-header:hover {
+    background: #e9ecef;
+}
+
+.accordion-arrow {
+    transition: transform 0.3s ease;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.accordion-item.active .accordion-arrow {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    background: white;
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 1000px;
+}
+
+/* Стили для вложенных аккордеонов */
+.nested-accordion {
+    margin: 0;
+}
+
+.nested-accordion-item {
+    border-bottom: 1px solid #f0f0f0;
+    background: #fafafa;
+}
+
+.nested-accordion-item:last-child {
+    border-bottom: none;
+}
+
+.nested-accordion-header {
+    padding: 15px 20px 15px 35px;
+    background: #f5f5f5;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    color: #555;
+    border-left: 3px solid #667eea;
+}
+
+.nested-accordion-header:hover {
+    background: #eeeeee;
+}
+
+.nested-accordion-arrow {
+    transition: transform 0.3s ease;
+    font-size: 0.7rem;
+    color: #888;
+}
+
+.nested-accordion-item.active .nested-accordion-arrow {
+    transform: rotate(90deg);
+}
+
+.nested-accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    background: #fefefe;
+}
+
+.nested-accordion-item.active .nested-accordion-content {
+    max-height: 500px;
+}
+
+.download-link {
+    display: block;
+    padding: 12px 25px 12px 50px;
+    color: #667eea;
+    text-decoration: none;
+    border-bottom: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+    position: relative;
+    background: white;
+}
+
+.download-link:before {
+    content: '📥';
+    position: absolute;
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.download-link:hover {
+    background: #f8f9ff;
+    color: #764ba2;
+    padding-left: 55px;
+}
+
+.download-link:last-child {
+    border-bottom: none;
+}
+
+/* Анимация появления */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .accordion-header {
+        padding: 15px 20px;
+        font-size: 1rem;
+    }
+    
+    .nested-accordion-header {
+        padding: 12px 15px 12px 25px;
+        font-size: 0.9rem;
+    }
+    
+    .download-link {
+        padding: 10px 20px 10px 40px;
+        font-size: 0.9rem;
+    }
+    
+    .download-link:before {
+        left: 20px;
+    }
+    
+    .download-link:hover {
+        padding-left: 45px;
+    }
+}
